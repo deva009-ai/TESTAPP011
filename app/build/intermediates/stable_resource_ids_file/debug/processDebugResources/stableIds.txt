@@ -1,0 +1,2 @@
+com.householdbox:string/app_name = 0x7f020000
+com.householdbox:drawable/ic_household = 0x7f010000

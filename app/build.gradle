@@ -1,0 +1,26 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.householdbox"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.householdbox"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+}
+
+tasks.register("copyWebApp", Copy) {
+    from(rootProject.file("../intro.html"))
+    into(layout.projectDirectory.dir("src/main/assets"))
+    rename { "index.html" }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyWebApp")
+}
